@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Bilal Ramzan Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+
+:root{
+--primary:#0d9488;
+--primary-dark:#0f766e;
+--secondary:#6366f1;
+--dark:#1e293b;
+--gray:#64748b;
+--light:#f8fafc;
+--white:#ffffff;
+--bg:#f1f5f9;
+--shadow:0 4px 6px -1px rgba(0,0,0,0.1);
+--shadow-lg:0 10px 15px -3px rgba(0,0,0,0.1);
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:var(--bg);
+color:var(--dark);
+line-height:1.6;
+}
+
+/* NAVBAR */
+
+nav{
+position:fixed;
+top:0;
+width:100%;
+background:var(--white);
+box-shadow:var(--shadow);
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:18px 8%;
+z-index:1000;
+}
+
+nav .logo{
+font-size:22px;
+font-weight:700;
+color:var(--dark);
+}
+
+nav .nav-links{
+display:flex;
+gap:28px;
+}
+
+nav a{
+text-decoration:none;
+color:var(--gray);
+font-weight:500;
+font-size:14px;
+transition:color 0.3s ease;
+}
+
+nav a:hover{
+color:var(--primary);
+}
+
+/* HEADER */
+
+header{
+min-height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:120px 20px 80px;
+background:var(--white);
+}
+
+.profile{
+width:170px;
+height:170px;
+border-radius:50%;
+object-fit:cover;
+border:4px solid var(--primary);
+margin-bottom:20px;
+}
+
+header h1{
+font-size:42px;
+font-weight:700;
+color:var(--dark);
+margin-bottom:8px;
+}
+
+header h2{
+font-size:20px;
+font-weight:500;
+color:var(--gray);
+margin-bottom:25px;
+}
+
+.social-links{
+display:flex;
+gap:15px;
+justify-content:center;
+}
+
+.social-links a{
+display:flex;
+align-items:center;
+justify-content:center;
+width:42px;
+height:42px;
+border-radius:50%;
+background:var(--bg);
+color:var(--dark);
+font-size:18px;
+transition:all 0.3s ease;
+text-decoration:none;
+}
+
+.social-links a:hover{
+background:var(--primary);
+color:var(--white);
+transform:translateY(-3px);
+}
+
+/* SECTIONS */
+
+section{
+padding:80px 8%;
+max-width:1200px;
+margin:0 auto;
+}
+
+section h2{
+font-size:28px;
+font-weight:700;
+color:var(--dark);
+margin-bottom:35px;
+padding-bottom:12px;
+border-bottom:3px solid var(--primary);
+display:inline-block;
+}
+
+/* CARDS */
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:25px;
+}
+
+.card{
+background:var(--white);
+border-radius:12px;
+padding:28px;
+box-shadow:var(--shadow);
+transition:all 0.3s ease;
+border:1px solid #e2e8f0;
+}
+
+.card:hover{
+transform:translateY(-5px);
+box-shadow:var(--shadow-lg);
+}
+
+.card h3{
+color:var(--dark);
+font-size:18px;
+font-weight:600;
+margin-bottom:8px;
+}
+
+.card p{
+color:var(--gray);
+font-size:14px;
+line-height:1.7;
+}
+
+/* PROJECT IMAGES */
+
+.card img{
+width:100%;
+border-radius:8px;
+margin-top:15px;
+border:1px solid #e2e8f0;
+}
+
+/* CONTACT */
+
+.contact-info{
+background:var(--white);
+border-radius:12px;
+padding:30px;
+box-shadow:var(--shadow);
+max-width:500px;
+margin:0 auto;
+border:1px solid #e2e8f0;
+}
+
+.contact-info p{
+margin-bottom:15px;
+display:flex;
+align-items:center;
+gap:12px;
+color:var(--gray);
+}
+
+.contact-info p i{
+color:var(--primary);
+width:20px;
+font-size:16px;
+}
+
+.contact-info p b{
+color:var(--dark);
+font-weight:600;
+}
+
+/* FOOTER */
+
+footer{
+text-align:center;
+padding:25px;
+background:var(--dark);
+color:var(--white);
+margin-top:50px;
+}
+
+footer p{
+color:#94a3b8;
+font-size:14px;
+}
+
+footer p span{
+color:var(--primary);
+}
+
+/* ANIMATIONS */
+
+.reveal{
+opacity:0;
+transform:translateY(30px);
+transition:all 0.6s ease;
+}
+
+.reveal.active{
+opacity:1;
+transform:translateY(0);
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+nav{
+padding:15px 5%;
+}
+
+nav .nav-links{
+display:none;
+}
+
+header h1{
+font-size:32px;
+}
+
+header h2{
+font-size:16px;
+}
+
+section{
+padding:60px 5%;
+}
+
+section h2{
+font-size:24px;
+}
+
+.grid{
+grid-template-columns:1fr;
+}
+
+.profile{
+width:140px;
+height:140px;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav>
+
+<div class="logo">Bilal Ramzan</div>
+
+<div class="nav-links">
+
+<a href="#about">About</a>
+<a href="#education">Education</a>
+<a href="#skills">Skills</a>
+<a href="#experience">Experience</a>
+<a href="#projects">Projects</a>
+<a href="#certificates">Certificates</a>
+<a href="#contact">Contact</a>
+
+</div>
+
+</nav>
+
+<!-- HEADER -->
+
+<header>
+
+<img src="WhatsApp Image 2026-03-12 at 01.06.21.jpeg" class="profile">
+
+<h1>Bilal Ramzan</h1>
+
+<h2>Computer Science Graduate | IT Support Specialist</h2>
+
+<div class="social-links">
+<a href="#"><i class="fab fa-linkedin-in"></i></a>
+<a href="#"><i class="fab fa-github"></i></a>
+<a href="#"><i class="fab fa-twitter"></i></a>
+<a href="#"><i class="fas fa-envelope"></i></a>
+</div>
+
+</header>
+
+<!-- ABOUT -->
+
+<section id="about" class="reveal">
+
+<h2>About Me</h2>
+
+<div class="card">
+
+<p>
+Computer Science graduate currently working as IT Support at a BPO.
+Experienced in hardware troubleshooting, software installation,
+network support and maintaining system uptime.
+Passionate about networking, system administration and IT infrastructure.
+</p>
+
+</div>
+
+</section>
+
+<!-- EDUCATION -->
+
+<section id="education" class="reveal">
+
+<h2>Education</h2>
+
+<div class="grid">
+
+<div class="card">
+<h3>BS Computer Science</h3>
+<p>2021 – 2025</p>
+<p>Mohi-ud-Din Islamic University AJ&K</p>
+<p>GPA: 3.78 / 4.0</p>
+</div>
+
+<div class="card">
+<h3>HSSC (ICS)</h3>
+<p>2018 – 2020</p>
+<p>Legend Dr Abdul Qadeer Khan College Pallandri</p>
+</div>
+
+<div class="card">
+<h3>SSC</h3>
+<p>2016 – 2018</p>
+<p>National Model School Azad Pattan</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- SKILLS -->
+
+<section id="skills" class="reveal">
+
+<h2>Skills</h2>
+
+<div class="grid">
+
+<div class="card">
+<h3>IT Support</h3>
+<p>Hardware troubleshooting, software installation, printer support</p>
+</div>
+
+<div class="card">
+<h3>Networking</h3>
+<p>IP Addressing, LAN/WAN, subnetting basics</p>
+</div>
+
+<div class="card">
+<h3>Tools</h3>
+<p>MS Office, VS Code, Internet & Email Handling</p>
+</div>
+
+<div class="card">
+<h3>Soft Skills</h3>
+<p>Teamwork, Communication, Leadership</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- EXPERIENCE -->
+
+<section id="experience" class="reveal">
+
+<h2>Experience</h2>
+
+<div class="grid">
+
+<div class="card">
+
+<h3>IT Support – Leads Expert BPO</h3>
+
+<p>
+Dec 2025 – Present  
+Managing hardware/software installations, troubleshooting systems,
+maintaining network connectivity and supporting call center agents.
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>IT Intern – Mohi-Ud-Din Islamic University</h3>
+
+<p>
+Worked with IT team maintaining systems and gaining practical
+experience in programming and database management.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- PROJECTS -->
+
+<section id="projects" class="reveal">
+
+<h2>Projects</h2>
+
+<div class="card">
+
+<h3>Skillful Kashmir</h3>
+
+<p>
+Skillful Kashmir is a digital platform designed to connect skilled workers 
+(plumbers, electricians, technicians, and freelancers) with clients across Azad Kashmir.
+The platform enables service booking, profile management, and efficient service discovery.
+</p>
+
+
+</div>
+
+</section>
+
+<!-- CERTIFICATES -->
+
+<section id="certificates" class="reveal">
+
+<h2>Certificates</h2>
+
+<div class="card">
+
+<h3>Networking Basics – Cisco Academy</h3>
+
+<img src="certificate.jpeg" alt="Cisco Networking Basics Certificate">
+
+<p>Networking Basics certificate awarded by Cisco Academy.</p>
+
+</div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact" class="reveal">
+
+<h2>Contact</h2>
+
+<div class="contact-info">
+
+<p><i class="fas fa-envelope"></i><b>Email:</b> bilalramzan942@example.com</p>
+<p><i class="fas fa-phone"></i><b>Phone:</b> +92 349 5903610</p>
+<p><i class="fas fa-map-marker-alt"></i><b>Location:</b> Rawalpindi, Pakistan</p>
+<p><i class="fab fa-linkedin"></i><b>LinkedIn:</b> linkedin.com/in/bilal-ramzan-3i177</p>
+
+</div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+<p>&copy; 2025 <span>Bilal Ramzan</span>. All rights reserved.</p>
+
+</footer>
+
+<script>
+// Simple reveal on scroll
+window.addEventListener('scroll', reveal);
+
+function reveal(){
+var reveals = document.querySelectorAll('.reveal');
+
+for(var i = 0; i < reveals.length; i++){
+var windowheight = window.innerHeight;
+var revealtop = reveals[i].getBoundingClientRect().top;
+var revealpoint = 150;
+
+if(revealtop < windowheight - revealpoint){
+reveals[i].classList.add('active');
+}
+}
+}
+</script>
+
+</body>
+
+</html>
+
